@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trader l'or · diapo</title>
+<meta name="description" content="Formation interactive pour apprendre à trader l'or (XAUUSD) : bougies, supports et résistances, ordres MetaTrader, Stop Loss, Take Profit, ratio risque/gain et psychologie.">
+<meta property="og:title" content="Trader l'or : la formation interactive">
+<meta property="og:description" content="Bougies, setups, ordres, SL/TP, ratio et mental : une diapo interactive pour apprendre à trader l'or.">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;700&display=swap">
+<style>
+/* VOICE occasion : une formation qui en met plein la vue, mais lisible
+   IDEA un terminal de trading de lingots d'or, la nuit
+   PICTURE sur chaque diapo, un graphique vivant qui réagit à la souris
+   COLOUR noir chaud, or, vert/rouge des bougies, texte crème
+   TYPE Sora (titres) + Inter (texte)
+   LAYOUT diapos plein écran en défilement horizontal ; texte à gauche, graphique à droite ; empilé sur téléphone */
+:root{color-scheme:dark;--bg:#0e0c09;--bg2:#15110b;--panel:#1d1811;--ink:#f3ead6;--mute:#bfb194;--gold:#e2b33f;--gold2:#f7d978;--green:#33c283;--red:#f2594e;--blue:#6ea8ff;--line:rgba(243,234,214,.13)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,Arial,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Sora,Inter,Arial,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,3.6vw,50px);font-weight:800;text-wrap:balance}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+.gold{color:var(--gold2)}
+#bgc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(226,179,63,.16),rgba(226,179,63,0) 65%);transform:translate(50vw,40vh);will-change:transform}
+.deck{position:relative;height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(22px,4vh,56px) max(5vw,16px) 100px;display:grid;align-content:center}
+.wrap{width:100%;max-width:1240px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center}
+.lead{font-size:18px;color:var(--mute);margin-top:14px;max-width:56ch}
+.par{transform:translate(calc(var(--px,0)*-10px),calc(var(--py,0)*-6px));transition:transform .2s ease-out}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.fig{position:relative;min-height:380px;height:min(56vh,520px);border-radius:16px;background:linear-gradient(180deg,#19140d,#110e09);border:1px solid var(--line);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Inter,Arial,sans-serif;font-size:13px;fill:var(--mute)}
+.hint{font-size:14px;color:var(--gold2);margin-top:12px;display:flex;gap:8px;align-items:center}
+.hint::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(226,179,63,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(226,179,63,0)}100%{box-shadow:0 0 0 0 rgba(226,179,63,0)}}
+.on .rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:600 15px Inter,Arial,sans-serif;color:var(--ink);background:#2a2217;border:1px solid var(--line);border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+button:hover{border-color:var(--gold);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+button.act{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.verdict{font:800 clamp(22px,2.4vw,30px)/1.1 Sora,Arial,sans-serif;margin-top:6px}
+.small{font-size:14px;color:var(--mute)}
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center}
+.cover h1{font-size:clamp(54px,9vw,128px);font-weight:800;line-height:.95}
+.cover h1 span{display:block;background:linear-gradient(100deg,#b8862a,#f7d978 40%,#fff1c2 50%,#e2b33f 60%,#9c6f1c);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.ingot-box{perspective:900px;display:grid;place-items:center;min-height:320px}
+#ingot{width:min(100%,460px);transform:rotateX(calc(18deg + var(--py,0)*-14deg)) rotateY(calc(var(--px,0)*22deg));transition:transform .15s ease-out;filter:drop-shadow(0 40px 40px rgba(0,0,0,.6))}
+.keys{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.key{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--mute)}
+/* stats */
+.big{font:800 clamp(56px,8vw,124px)/.9 Sora,Arial,sans-serif;color:var(--gold2)}
+.nw{white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .25s,border-color .25s,background .25s;cursor:default}
+.card:hover,.card.open{transform:translateY(-4px);border-color:var(--gold);background:#251d12}
+.card .fix{max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .35s;color:var(--green);font-size:15px}
+.card:hover .fix,.card.open .fix{max-height:120px;opacity:1;margin-top:8px}
+.card p{font-size:15px;color:var(--mute);margin-top:6px}
+/* flip */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.flip{perspective:900px;height:170px;cursor:pointer}
+.fi{position:relative;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip:hover .fi,.flip.open .fi{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
+.front{background:var(--panel)}
+.back{background:linear-gradient(150deg,#2b2010,#1b150d);border-color:var(--gold);transform:rotateY(180deg)}
+.face .tag{font-size:13px;font-weight:700}
+.front .tag{color:var(--red)}.back .tag{color:var(--green)}
+.face p{font-size:15px;color:var(--ink)}
+/* calc */
+.ctl{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:15px}
+.row b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:#3a2f1f;width:100%}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold2);border:3px solid #1a1205;cursor:grab}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--gold2);border:3px solid #1a1205}
+input[type=number],select{font:16px Inter,Arial,sans-serif;color:var(--ink);background:#120f0a;border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:16px}
+.kpi{background:#120f0a;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi b{font:800 26px Sora,Arial,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* checklist */
+.checks{display:grid;gap:10px}
+.chk{display:flex;gap:14px;align-items:center;text-align:left;border-radius:14px;padding:14px 16px;background:var(--panel);font-weight:500;width:100%;min-height:58px}
+.chk i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--mute);display:grid;place-items:center;font-style:normal;font-weight:800;color:#1a1205;transition:.2s}
+.chk.ok{border-color:var(--green)}
+.chk.ok i{background:var(--green);border-color:var(--green)}
+.lamp{border-radius:22px;padding:28px;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:12px;transition:background .4s,box-shadow .4s;border:1px solid var(--line)}
+.lamp.no{background:radial-gradient(circle at 30% 20%,#3a1612,#1d1210)}
+.lamp.yes{background:radial-gradient(circle at 30% 20%,#13432c,#0f1f17);box-shadow:0 0 80px rgba(51,194,131,.25)}
+/* weeks */
+.weeks{display:flex;gap:10px;margin-top:22px}
+.wk{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;transition:flex .4s,border-color .3s,background .3s;cursor:default;min-height:190px}
+.wk:hover,.wk.open{flex:2.6;border-color:var(--gold);background:#251d12}
+.wk b{font:800 30px Sora,Arial,sans-serif;color:var(--gold2);display:block}
+.wk h3{font-size:16px;margin-top:6px}
+.wk p{font-size:14px;color:var(--mute);margin-top:8px;opacity:0;max-height:0;overflow:hidden;transition:opacity .3s}
+.wk:hover p,.wk.open p{opacity:1;max-height:200px}
+.crit{columns:2;column-gap:28px;margin:18px 0 0;padding-left:20px;color:var(--mute)}
+.crit li{margin-bottom:6px;break-inside:avoid}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+.tbl td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px;background:linear-gradient(0deg,rgba(14,12,9,.95),rgba(14,12,9,0));z-index:5}
+nav button{width:48px;height:48px;padding:0;font-size:20px}
+.dots{display:flex;gap:6px;align-items:center;overflow-x:auto;max-width:60vw;padding:6px 2px}
+.dot{width:10px;height:10px;min-height:10px;padding:0;border-radius:6px;background:#4a3d27;border:0;flex:none;transition:width .3s,background .3s}
+.dot.act{width:30px;background:var(--gold)}
+#count{font-size:14px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.two,.cover{grid-template-columns:minmax(0,1fr)}.fig{height:380px}.slide{align-content:start}.crit{columns:1}.weeks{flex-direction:column}.wk,.wk:hover,.wk.open{flex:none;min-height:0}.wk p{opacity:1;max-height:none}.ingot-box{min-height:220px}}
+@media(max-width:520px){#count{display:none}.row{grid-template-columns:96px minmax(0,1fr) 72px}.dots{max-width:44vw}.fig{min-height:330px;height:340px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div id="glow"></div>
+<main class="deck" id="deck">
+
+<section class="slide" data-t="Couverture">
+ <div class="wrap cover">
+  <div>
+   <h1 class="rise par"><span>Trader l'or</span></h1>
+   <p class="lead rise" style="--i:1">XAUUSD, de zéro à un plan solide. Une formation interactive pour Axel : chaque diapo réagit à ta souris.</p>
+   <div class="keys rise" style="--i:2"><span class="key">← → ou les flèches en bas pour naviguer</span><span class="key">Bouge la souris sur les graphiques</span></div>
+  </div>
+  <div class="ingot-box rise" style="--i:1">
+   <svg id="ingot" viewBox="0 0 460 300" role="img" aria-label="Lingot d'or qui suit la souris">
+    <defs>
+     <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#e2b33f"/></linearGradient>
+     <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a535"/><stop offset="1" stop-color="#8a5f17"/></linearGradient>
+     <linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b07d24"/><stop offset="1" stop-color="#6d4a10"/></linearGradient>
+     <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+     <clipPath id="cf"><path d="M70 110 L390 110 L440 250 L20 250 Z"/></clipPath>
+    </defs>
+    <ellipse cx="230" cy="272" rx="210" ry="16" fill="#000" opacity=".45"/>
+    <path d="M110 40 L350 40 L390 110 L70 110 Z" fill="url(#gt)"/>
+    <path d="M70 110 L390 110 L440 250 L20 250 Z" fill="url(#gf)"/>
+    <path d="M350 40 L390 110 L440 250 L455 236 Z" fill="url(#gs)" opacity=".9"/>
+    <g clip-path="url(#cf)"><rect id="shine" x="-200" y="100" width="120" height="160" fill="url(#sh)" transform="skewX(-20)"/></g>
+    <text x="230" y="170" text-anchor="middle" style="font:800 30px Sora,Arial;fill:#6b4710;opacity:.8">FINE GOLD</text>
+    <text x="230" y="208" text-anchor="middle" style="font:600 20px Inter,Arial;fill:#6b4710;opacity:.75">XAU · 999,9 · 1 oz = 0,01 lot</text>
+    <path d="M110 40 L350 40" stroke="#fff6d6" stroke-width="3" opacity=".8"/>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-t="Pourquoi on perd">
+ <div class="wrap two">
+  <div>
+   <div class="big nw rise par">70 à 80 %</div>
+   <h2 class="rise" style="--i:1;margin-top:14px">des comptes CFD de particuliers perdent de l'argent.</h2>
+   <p class="lead rise" style="--i:2">C'est la fourchette que les brokers européens doivent afficher. Les perdants ne manquent pas d'indicateur secret : ils font tous les mêmes 5 erreurs.</p>
+   <p class="hint rise" style="--i:3">Survole une erreur pour voir sa parade</p>
+  </div>
+  <div class="cards" id="errs"></div>
+ </div>
+</section>
+
+<section class="slide" data-t="Lire une bougie">
+ <div class="wrap two">
+  <div>
+   <h2 class="rise">Une bougie, c'est une bataille de 5 minutes.</h2>
+   <p class="lead rise" style="--i:1">Monte ou descends : tu choisis la clôture. Va à gauche ou à droite : tu allonges la mèche basse ou la mèche haute. Le détecteur te dit quelle bougie tu as dessinée.</p>
+   <div class="panel rise" style="--i:2;margin-top:18px">
+    <div class="small">Détecteur de bougie</div>
+    <div class="verdict" id="cbName">…</div>
+    <p class="small" id="cbTxt" style="margin-top:6px"></p>
+   </div>
+   <p class="hint rise" style="--i:3">Bouge la souris (ou ton doigt) sur la bougie</p>
+  </div>
+  <div class="fig rise" style="--i:1;touch-action:none"><svg id="cb" aria-label="Bougie interactive"></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-t="Le range">
+ <div class="wrap two">
+  <div>
+   <h2 class="rise">On achète en bas, on vend en haut, on ne touche pas au milieu.</h2>
+   <p class="lead rise" style="--i:1">Le 26 novembre au matin, l'or tournait entre environ 3563 et 3575. Promène la souris sur le graphique : la zone sous ton curseur te dit quoi faire.</p>
+   <div class="panel rise" style="--i:2;margin-top:18px">
+    <div class="small">Prix sous le curseur : <b id="rgP" style="color:var(--ink)">—</b></div>
+    <div class="verdict" id="rgV">—</div>
+    <p class="small" id="rgT" style="margin-top:6px"></p>
+   </div>
+  </div>
+  <div class="fig rise" style="--i:1"><svg id="rg" aria-label="Graphique de range interactif"></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-t="Les 3 setups">
+ <div class="wrap two">
+  <div>
+   <h2 class="rise">Trois setups. Tout le reste, tu le laisses passer.</h2>
+   <div class="btns rise" style="--i:1" id="suTabs"></div>
+   <div class="panel rise" style="--i:2;margin-top:16px">
+    <h3 id="suH"></h3>
+    <table class="tbl" id="suTbl"></table>
+   </div>
+   <div class="btns"><button id="suPlay">▶ Rejouer l'animation</button></div>
+  </div>
+  <div class="fig rise" style="--i:1"><svg id="su" aria-label="Animation du setup"></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-t="Quel ordre ?">
+ <div class="wrap two">
+  <div>
+   <h2 class="rise">Limit pour un rebond, Stop pour une cassure.</h2>
+   <p class="lead rise" style="--i:1">Choisis acheter ou vendre, puis bouge la souris au-dessus ou en dessous du prix actuel. Clique pour poser l'ordre et voir comment il se déclenche.</p>
+   <div class="btns rise" style="--i:2"><button id="osBuy" class="act">Je veux acheter</button><button id="osSell">Je veux vendre</button></div>
+   <div class="panel rise" style="--i:3;margin-top:16px">
+    <div class="verdict" id="osName">—</div>
+    <p class="small" id="osTxt" style="margin-top:6px"></p>
+   </div>
+  </div>
+  <div class="fig rise" style="--i:1;touch-action:none;cursor:crosshair"><svg id="os" aria-label="Simulateur d'ordres"></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-t="Ratio et risque">
+ <div class="wrap two">
+  <div>
+   <h2 class="rise">La calculette qui décide si tu gagnes sur la durée.</h2>
+   <div class="btns rise" style="--i:1"><button id="ccBuy" class="act">BUY</button><button id="ccSell">SELL</button></div>
+   <div class="ctl rise" style="--i:2;margin-top:16px">
+    <label class="row" for="ccE"><span>Entrée</span><input type="number" id="ccE" value="3575" step="0.1"><b id="ccEv"></b></label>
+    <label class="row" for="ccS"><span>Distance SL</span><input type="range" id="ccS" min="0.5" max="8" step="0.1" value="2"><b id="ccSv"></b></label>
+    <label class="row" for="ccT"><span>Distance TP</span><input type="range" id="ccT" min="0.5" max="12" step="0.1" value="4"><b id="ccTv"></b></label>
+    <label class="row" for="ccL"><span>Volume</span><select id="ccL"><option value="0.01" selected>0,01 lot</option><option value="0.02">0,02 lot</option><option value="0.05">0,05 lot</option><option value="0.1">0,10 lot</option></select><b id="ccLv"></b></label>
+   </div>
+   <div class="kpis">
+    <div class="kpi"><span>Risque</span><b id="kR" style="color:var(--red)"></b></div>
+    <div class="kpi"><span>Gain possible</span><b id="kG" style="color:var(--green)"></b></div>
+    <div class="kpi"><span>Ratio</span><b id="kQ"></b></div>
+    <div class="kpi"><span>Réussite mini</span><b id="kW"></b></div>
+   </div>
+   <p class="small" id="ccV" style="margin-top:12px"></p>
+  </div>
+  <div class="fig rise" style="--i:1;touch-action:none;cursor:ns-resize"><svg id="cc" aria-label="Échelle de prix avec SL et TP"></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-t="Le bon moment">
+ <div class="wrap two">
+  <div>
+   <h2 class="rise">La même idée, deux entrées, deux résultats.</h2>
+   <p class="lead rise" style="--i:1">Acheter juste après une grosse bougie verte donne un SL lointain et un TP tout proche. Attendre le repli inverse tout.</p>
+   <div class="btns rise" style="--i:2"><button id="etA" class="act">Après la grosse bougie</button><button id="etB">Sur le repli</button></div>
+   <div class="kpis rise" style="--i:3">
+    <div class="kpi"><span>Risque</span><b id="etR" style="color:var(--red)"></b></div>
+    <div class="kpi"><span>Gain possible</span><b id="etG" style="color:var(--green)"></b></div>
+    <div class="kpi"><span>Ratio</span><b id="etQ"></b></div>
+   </div>
+   <p class="small" style="margin-top:12px">Et n'oublie pas le spread : environ 0,20 $ payés à chaque trade, gagnant ou perdant.</p>
+  </div>
+  <div class="fig rise" style="--i:1"><svg id="et" aria-label="Comparaison des entrées"></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-t="Le mental">
+ <div class="wrap">
+  <h2 class="rise">Ton vrai adversaire, ce n'est pas le marché.</h2>
+  <p class="lead rise" style="--i:1">Survole (ou touche) chaque piège pour voir sa parade.</p>
+  <div class="flips rise" style="--i:2;margin-top:22px" id="flips"></div>
+ </div>
+</section>
+
+<section class="slide" data-t="Ta séance">
+ <div class="wrap two">
+  <div>
+   <h2 class="rise">Ta matinée du 26 novembre, trade par trade.</h2>
+   <p class="lead rise" style="--i:1">C'était Thanksgiving aux États-Unis : peu de volume, des signaux qui s'inversaient toutes les 5 minutes. Touche un point pour revoir le trade.</p>
+   <div class="panel rise" style="--i:2;margin-top:16px">
+    <div class="small" id="seT"></div>
+    <div class="verdict" id="seR"></div>
+    <p class="small" id="seA" style="margin-top:6px"></p>
+   </div>
+   <p class="small rise" style="--i:3;margin-top:10px">Prix relevés sur tes captures, donc approximatifs. Trades identifiés : <b style="color:var(--ink)">environ +2,95 $</b> (hors les petits trades rapides de 10h00).</p>
+  </div>
+  <div class="fig rise" style="--i:1"><svg id="se" aria-label="Chronologie de la séance"></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-t="Check-list">
+ <div class="wrap two">
+  <div>
+   <h2 class="rise">Avant chaque trade, six oui. Pas cinq.</h2>
+   <div class="checks rise" style="--i:1;margin-top:18px" id="checks"></div>
+  </div>
+  <div class="lamp no rise" style="--i:2" id="lamp">
+   <div class="small" id="lampN"></div>
+   <div class="verdict" id="lampV" style="font-size:clamp(30px,4vw,52px)"></div>
+   <p id="lampT" style="color:var(--mute)"></p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-t="Le programme">
+ <div class="wrap">
+  <h2 class="rise">Six semaines en démo avant le moindre euro réel.</h2>
+  <div class="weeks rise" style="--i:1" id="weeks"></div>
+  <div class="panel rise" style="--i:2;margin-top:18px">
+   <h3>Tu repasses en réel seulement si, sur 30 trades en démo :</h3>
+   <ul class="crit">
+    <li>100 % des trades ont un SL et un TP posés à l'entrée</li>
+    <li>aucun SL éloigné, aucun trade coupé sans raison écrite</li>
+    <li>3 trades max par jour et arrêt après 2 pertes, 9 jours sur 10</li>
+    <li>un ratio moyen d'au moins 1:1,5</li>
+    <li>un résultat global positif ou proche de zéro</li>
+    <li>un journal rempli pour chaque trade</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-t="La règle d'or">
+ <div class="wrap" style="max-width:1000px">
+  <div class="big rise par" style="font-size:clamp(40px,6.5vw,92px);line-height:1">Le marché te donnera toujours une autre occasion.</div>
+  <p class="lead rise" style="--i:1;font-size:20px">L'argent perdu sur un trade forcé, lui, ne revient pas.</p>
+  <div class="cards rise" style="--i:2;margin-top:28px">
+   <div class="card"><h3>Attendre la clôture</h3><p>Une bougie n'existe qu'une fois finie.</p></div>
+   <div class="card"><h3>SL + TP, puis fermer l'appli</h3><p>Le plan travaille, pas tes émotions.</p></div>
+   <div class="card"><h3>3 trades, 2 pertes, stop</h3><p>Les limites protègent les bons jours.</p></div>
+  </div>
+  <p class="small rise" style="--i:3;margin-top:24px">Support pédagogique, pas un conseil financier. Le trading de CFD avec levier peut faire perdre rapidement ton capital.</p>
+ </div>
+</section>
+</main>
+<nav aria-label="Navigation des diapos">
+ <button id="prev" aria-label="Diapo précédente">←</button>
+ <div class="dots" id="dots"></div>
+ <button id="next" aria-label="Diapo suivante">→</button>
+ <span id="count"></span>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fr=(v,d=2)=>v.toFixed(d).replace('.',',');
+const usd=v=>fr(v,2)+' $';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=getComputedStyle(document.documentElement);
+const C={gold:'#e2b33f',gold2:'#f7d978',green:'#33c283',red:'#f2594e',blue:'#6ea8ff',ink:'#f3ead6',mute:'#bfb194',line:'rgba(243,234,214,.13)'};
+const sc=(d0,d1,r0,r1)=>v=>r0+(v-d0)/(d1-d0)*(r1-r0);
+const ptr=(e,el)=>{const r=el.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,W:r.width,H:r.height}};
+
+/* ---------- pointer glow, parallax, particles ---------- */
+const root=document.documentElement,glow=$('glow');
+let mx=innerWidth/2,my=innerHeight/2;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;glow.style.transform=`translate(${mx}px,${my}px)`;root.style.setProperty('--px',(mx/innerWidth*2-1).toFixed(3));root.style.setProperty('--py',(my/innerHeight*2-1).toFixed(3))},{passive:true});
+const cv=$('bgc'),cx=cv.getContext('2d');let parts=[];
+function sizeCv(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);
+ let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;parts=Array.from({length:Math.min(90,Math.round(innerWidth/16))},()=>({x:r()*innerWidth,y:r()*innerHeight,r:.6+r()*2.2,v:.15+r()*.45,a:.15+r()*.5,dx:0,dy:0}))}
+sizeCv();addEventListener('resize',sizeCv);
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);
+ for(const p of parts){if(!RM){p.y-=p.v;if(p.y<-10){p.y=innerHeight+10;p.x=Math.random()*innerWidth}}
+  const dx=p.x+p.dx-mx,dy=p.y+p.dy-my,d=Math.hypot(dx,dy);
+  if(d<140){p.dx+=dx/d*2.2;p.dy+=dy/d*2.2}p.dx*=.94;p.dy*=.94;
+  cx.globalAlpha=p.a;cx.fillStyle=d<180?'#f7d978':'#c9962e';cx.beginPath();cx.arc(p.x+p.dx,p.y+p.dy,p.r,0,7);cx.fill()}
+ const sh=$('shine');if(sh)sh.setAttribute('x',(-220+((performance.now()/12)%900)).toFixed(0));
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------- deck navigation ---------- */
+const deck=$('deck'),slides=[...document.querySelectorAll('.slide')];let cur=0;
+$('dots').innerHTML=slides.map((s,i)=>`<button class="dot" aria-label="${i+1}. ${s.dataset.t}"></button>`).join('');
+const dots=[...document.querySelectorAll('.dot')];
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:RM?'auto':'smooth'})};
+dots.forEach((d,i)=>d.onclick=()=>go(i));
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+function setCur(i){slides[cur].classList.remove('on');cur=i;
+ slides.forEach((s,k)=>s.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('act',k===i));
+ $('count').textContent=`${i+1} / ${slides.length}`;dots[i].scrollIntoView({block:'nearest',inline:'center'});
+ if(i===4)playSetup()}
+deck.addEventListener('scroll',()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur)setCur(i)},{passive:true});
+slides[0].classList.add('on');setCur(0);
+
+/* ---------- shared candle drawing ---------- */
+function axis(W,H,y,lo,hi,step,pr){let s='';for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){const yy=y(v);s+=`<line x1="0" x2="${W-pr+6}" y1="${yy}" y2="${yy}" stroke="${C.line}"/><text x="${W-pr+10}" y="${yy+4}">${fr(v,0)}</text>`}return s}
+function candles(data,x,y,bw,from=0,to=data.length){let s='';for(let i=from;i<to;i++){const[o,h,l,c]=data[i];const col=c>=o?C.green:C.red;const X=x(i);
+ s+=`<line x1="${X}" x2="${X}" y1="${y(h)}" y2="${y(l)}" stroke="${col}" stroke-width="2"/><rect x="${X-bw/2}" y="${y(Math.max(o,c))}" width="${bw}" height="${Math.max(2,Math.abs(y(o)-y(c)))}" fill="${col}" rx="2"/>`}return s}
+function lbl(x,y,t,col,anchor='start'){return `<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${col};font-weight:700;paint-order:stroke;stroke:#130f0a;stroke-width:4px">${t}</text>`}
+
+/* ---------- 2 : erreurs ---------- */
+const ERR=[['Ils tradent trop','Chaque trade paie le spread, la fatigue monte.','Parade : 3 trades maximum par jour.'],
+['Ils entrent après le mouvement','Acheter une grosse bougie, c\'est payer le plus haut.','Parade : attendre le repli ou le retest.'],
+['Ils n\'ont pas de plan','Pas de SL, pas de TP, pas de scénario.','Parade : SL et TP posés à l\'entrée.'],
+['Ils perdent gros, gagnent petit','Ils coupent les gains, laissent courir les pertes.','Parade : un ratio d\'au moins 1:1,5.'],
+['Ils tradent leurs émotions','Revanche, peur de rater, objectif du jour.','Parade : arrêt après 2 pertes d\'affilée.']];
+$('errs').innerHTML=ERR.map((e,i)=>`<div class="card rise" tabindex="0" style="--i:${i+2}"><h3>${e[0]}</h3><p>${e[1]}</p><div class="fix">${e[2]}</div></div>`).join('');
+document.querySelectorAll('#errs .card').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+
+/* ---------- 3 : bougie interactive ---------- */
+{const svg=$('cb');let st={x:.18,y:.4};
+ function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const o=.5,c=Math.min(.92,Math.max(.08,st.y));
+  const up=.04+Math.max(0,st.x-.5)*.62,dn=.04+Math.max(0,.5-st.x)*.62;
+  const top=Math.max(.03,Math.min(o,c)-up),bot=Math.min(.97,Math.max(o,c)+dn);
+  const py=v=>30+v*(H-60),P=v=>3580-v*10,body=Math.abs(c-o),uw=Math.min(o,c)-top,lw=bot-Math.max(o,c);
+  const green=c<o,col=green?C.green:C.red,X=W*.42,bw=Math.min(120,W*.2);
+  let s=axis(W,H,v=>py((3580-v)/10),3570,3580,2,56);
+  s+=`<line x1="${X}" x2="${X}" y1="${py(top)}" y2="${py(bot)}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>`;
+  s+=`<rect x="${X-bw/2}" y="${py(Math.min(o,c))}" width="${bw}" height="${Math.max(4,py(Math.max(o,c))-py(Math.min(o,c)))}" rx="6" fill="${col}"/>`;
+  const L=(v,t)=>{const yy=py(v);return `<line x1="${X+bw/2+8}" x2="${X+bw/2+40}" y1="${yy}" y2="${yy}" stroke="${C.mute}"/>`+lbl(X+bw/2+46,yy+5,`${t} ${fr(P(v))}`,C.ink)};
+  s+=L(top,'Plus haut')+L(bot,'Plus bas');
+  const gap=Math.abs(py(o)-py(c))<20?11:0,cu=c<o?-gap:gap;s+=lbl(X-bw/2-12,py(o)+5-cu,'Ouverture',C.mute,'end')+lbl(X-bw/2-12,py(c)+5+cu,'Clôture',col,'end');
+  svg.innerHTML=s;
+  let n,t;
+  if(body<.03){n='Toupie / doji';t='Le corps est minuscule : personne n\'a gagné. Attends la bougie suivante.'}
+  else if(lw>2*body&&uw<body&&lw>.12){n='Marteau';t='Longue mèche basse : les vendeurs ont poussé, les acheteurs ont tout racheté. Signal haussier, s\'il apparaît sur un support.'}
+  else if(uw>2*body&&lw<body&&uw>.12){n='Mèche haute';t='Les acheteurs ont poussé, les vendeurs ont revendu. Signal baissier, s\'il apparaît sur une résistance.'}
+  else if(body>.25&&uw<.08&&lw<.08){n='Bougie de momentum';t='Mouvement très fort. Il confirme une cassure, mais acheter maintenant, c\'est entrer trop tard.'}
+  else{n=green?'Bougie verte':'Bougie rouge';t=green?'Le prix a clôturé au-dessus de son ouverture : les acheteurs ont gagné ces 5 minutes.':'Le prix a clôturé sous son ouverture : les vendeurs ont gagné ces 5 minutes.'}
+  $('cbName').textContent=n;$('cbName').style.color=n.startsWith('Toupie')?C.gold2:col;$('cbTxt').textContent=t}
+ svg.addEventListener('pointermove',e=>{const p=ptr(e,svg);st={x:p.x,y:(p.y*p.H-30)/(p.H-60)};draw()});
+ svg.addEventListener('pointerdown',e=>{const p=ptr(e,svg);st={x:p.x,y:(p.y*p.H-30)/(p.H-60)};draw()});
+ const ro1=new ResizeObserver(draw);ro1.observe(svg)}
+
+/* ---------- 4 : range ---------- */
+{const svg=$('rg');let s=3;const r=()=>(s=s*16807%2147483647)/2147483647;
+ const pts=[3569,3574,3566,3573.8,3564.5,3572,3574.6,3567,3563.8,3570,3574.2,3568];const D=[];let o=3569;
+ for(let k=1;k<pts.length;k++)for(let j=1;j<=4;j++){let c=pts[k-1]+(pts[k]-pts[k-1])*j/4+(r()-.5)*1;c=Math.min(3574.6,Math.max(3563.6,c));
+  D.push([o,Math.min(3575.3,Math.max(o,c)+r()*.8),Math.max(3562.9,Math.min(o,c)-r()*.8),c]);o=c}
+ let py=3574.6;
+ function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const pr=56,y=sc(3577,3561,16,H-16),x=sc(-1,D.length,10,W-pr);
+  const zone=py>=3573.6?'r':py<=3564.8?'s':'m';
+  let t=`<rect x="0" y="${y(3575.6)}" width="${W-pr}" height="${y(3573.6)-y(3575.6)}" fill="${C.red}" opacity="${zone==='r'?.28:.1}"/>`;
+  t+=`<rect x="0" y="${y(3564.8)}" width="${W-pr}" height="${y(3562.6)-y(3564.8)}" fill="${C.green}" opacity="${zone==='s'?.28:.1}"/>`;
+  if(zone==='m')t+=`<rect x="0" y="${y(3573.6)}" width="${W-pr}" height="${y(3564.8)-y(3573.6)}" fill="${C.gold}" opacity=".06"/>`;
+  t+=axis(W,H,y,3561,3577,2,pr)+candles(D,x,y,Math.max(3,(W-pr)/D.length*.55));
+  t+=lbl(10,y(3575.6)-6,'Résistance',C.red)+lbl(10,y(3562.6)+16,'Support',C.green);
+  t+=`<line x1="0" x2="${W-pr}" y1="${y(py)}" y2="${y(py)}" stroke="${C.gold2}" stroke-dasharray="5 5"/><rect x="${W-pr}" y="${y(py)-12}" width="${pr}" height="24" rx="4" fill="${C.gold}"/><text x="${W-pr+6}" y="${y(py)+5}" style="fill:#1a1205;font-weight:700">${fr(py,1)}</text>`;
+  svg.innerHTML=t;$('rgP').textContent=fr(py,2);
+  const V={r:['Zone de vente',C.red,'Tu es sur le plafond : on y cherche une mèche haute de rejet pour vendre, SL au-dessus des mèches.'],
+   s:['Zone d\'achat',C.green,'Tu es sur le plancher : on y cherche un marteau pour acheter, SL sous les mèches.'],
+   m:['Pas de trade',C.gold2,'Milieu du range : le prix peut aller dans les deux sens, SL loin, TP proche. Le pire ratio possible.']}[zone];
+  $('rgV').textContent=V[0];$('rgV').style.color=V[1];$('rgT').textContent=V[2];svg._y=y}
+ svg.addEventListener('pointermove',e=>{const p=ptr(e,svg);py=Math.min(3577,Math.max(3561,3577-(p.y*p.H-16)/(p.H-32)*16));draw()});
+ const ro2=new ResizeObserver(draw);ro2.observe(svg)}
+
+/* ---------- 5 : setups ---------- */
+const SU=[
+ {n:'Rebond sur un support',lv:3563.5,d:[[3570,3570.6,3568.8,3569.1],[3569.1,3569.5,3567.2,3567.6],[3567.6,3568.1,3565.9,3566.2],[3566.2,3566.6,3564.6,3564.9],[3564.9,3565.4,3562.9,3565.2],[3565.2,3567.4,3565,3567.1],[3567.1,3568.6,3566.8,3568.4],[3568.4,3569.9,3568,3569.6],[3569.6,3570.8,3569.2,3570.5]],
+  e:3565.2,sl:3562.5,tp:3569.5,ei:4,notes:[[4,'Marteau sur le support','b']],side:'BUY',
+  rows:[['Condition','marteau clôturé sur le support'],['Entrée','à la clôture, 3565,2'],['SL','sous la mèche, 3562,5'],['TP','avant le milieu du range, 3569,5']]},
+ {n:'Cassure + retest',lv:3575,d:[[3571,3572.6,3570.7,3572.1],[3572.1,3574.6,3571.8,3574.2],[3574.2,3574.8,3572.6,3573],[3573,3574.7,3572.7,3574.4],[3574.4,3576.6,3574.2,3576.3],[3576.3,3577.1,3575.8,3576.7],[3576.7,3576.9,3575.3,3575.5],[3575.5,3575.8,3574.8,3575.6],[3575.6,3577.2,3575.4,3577],[3577,3578.3,3576.8,3578.1],[3578.1,3578.9,3577.8,3578.6]],
+  e:3575.6,sl:3574.2,tp:3578.3,ei:7,notes:[[4,'Cassure','t'],[7,'Retest','b']],side:'BUY',
+  rows:[['Condition','clôture au-dessus, puis retour sur 3575'],['Entrée','sur le retest, 3575,6'],['SL','sous le niveau cassé, 3574,2'],['TP','prochaine résistance, 3578,3']]},
+ {n:'Fausse cassure',lv:3575,d:[[3571,3573.2,3570.8,3572.9],[3572.9,3574.7,3572.4,3574.3],[3574.3,3574.8,3572.8,3573.1],[3573.1,3574.6,3572.9,3574.4],[3574.4,3576.6,3574.2,3575.9],[3575.9,3576.3,3574.1,3574.3],[3574.3,3574.9,3573,3573.3],[3573.3,3573.6,3571.6,3571.9],[3571.9,3572.2,3570.4,3570.7]],
+  e:3574.3,sl:3576.9,tp:3571.5,ei:5,notes:[[4,'Dépasse…','t'],[5,'…reclôture dedans','b']],side:'SELL',
+  rows:[['Condition','dépassement puis reclôture dans le range'],['Entrée','vente à 3574,3'],['SL','au-dessus de la mèche, 3576,9'],['TP','vers le milieu, 3571,5']]}];
+let suI=1,suN=99,suTimer;
+$('suTabs').innerHTML=SU.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');
+const suBtns=[...document.querySelectorAll('#suTabs button')];
+suBtns.forEach(b=>{b.onclick=()=>{suI=+b.dataset.i;playSetup()};b.onpointerenter=()=>{if(+b.dataset.i!==suI){suI=+b.dataset.i;playSetup()}}});
+function drawSetup(){const svg=$('su'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const S=SU[suI],D=S.d;
+ const lo=Math.min(...D.map(d=>d[2]),S.sl,S.tp)-1,hi=Math.max(...D.map(d=>d[1]),S.sl,S.tp)+1,pr=56,y=sc(hi,lo,20,H-20),x=sc(-1,D.length+1.5,10,W-pr);
+ let t=axis(W,H,y,lo,hi,1,pr)+`<line x1="0" x2="${W-pr}" y1="${y(S.lv)}" y2="${y(S.lv)}" stroke="${C.mute}" stroke-dasharray="6 5"/>`+lbl(8,y(S.lv)-7,'Niveau '+fr(S.lv,0),C.mute);
+ const n=Math.min(suN,D.length);t+=candles(D,x,y,Math.max(4,(W-pr)/(D.length+2)*.55),0,n);
+ for(const[i,txt,pos]of S.notes)if(i<n){const d=D[i];t+=lbl(x(i),pos==='t'?y(d[1])-12:y(d[2])+22,txt,C.gold2,'middle')}
+ if(n>S.ei){const x0=x(S.ei)-10;
+  t+=`<rect x="${x0}" y="${y(Math.max(S.e,S.tp))}" width="${W-pr-x0}" height="${Math.abs(y(S.tp)-y(S.e))}" fill="${C.green}" opacity=".14"/><rect x="${x0}" y="${y(Math.max(S.e,S.sl))}" width="${W-pr-x0}" height="${Math.abs(y(S.sl)-y(S.e))}" fill="${C.red}" opacity=".14"/>`;
+  for(const[v,c,l]of[[S.e,C.blue,S.side+' '+fr(S.e,1)],[S.tp,C.green,'TP '+fr(S.tp,1)],[S.sl,C.red,'SL '+fr(S.sl,1)]])t+=`<line x1="${x0}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="2"/>`+lbl(W-pr-6,y(v)-6,l,c,'end')}
+ svg.innerHTML=t}
+function playSetup(){clearTimeout(suTimer);const S=SU[suI];suBtns.forEach((b,i)=>b.classList.toggle('act',i===suI));$('suH').textContent=S.n;
+ const risk=Math.abs(S.e-S.sl),gain=Math.abs(S.tp-S.e);
+ $('suTbl').innerHTML=S.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+`<tr><td>Ratio</td><td>${fr(risk,1)} $ pour ${fr(gain,1)} $ · 1:${fr(gain/risk,1)}</td></tr>`;
+ if(RM){suN=99;drawSetup();return}suN=0;const step=()=>{suN++;drawSetup();if(suN<=S.d.length)suTimer=setTimeout(step,suN>S.d.length-1?500:260)};step()}
+$('suPlay').onclick=playSetup;const ro3=new ResizeObserver(drawSetup);ro3.observe($('su'));
+suBtns[1].classList.add('act');$('suH').textContent=SU[1].n;suN=99;playSetup();suN=99;clearTimeout(suTimer);drawSetup();
+
+/* ---------- 6 : simulateur d'ordres ---------- */
+{const svg=$('os');let side='buy',lvl=3571,anim=null;const NOW=3574;
+ let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;const D=[];let o=3572;
+ [3571.2,3572.6,3573.4,3572.1,3571.5,3572.8,3574.1,3575.2,3574.3,3573.1,3573.8,3572.9,3573.2,NOW].forEach(c=>{D.push([o,Math.max(o,c)+.2+r()*.7,Math.min(o,c)-.2-r()*.7,c]);o=c});
+ const type=()=>side==='buy'?(lvl<NOW?'Buy Limit':'Buy Stop'):(lvl>NOW?'Sell Limit':'Sell Stop');
+ const TXT={'Buy Limit':'Tu achètes plus bas que maintenant : tu paries sur un rebond depuis ce niveau.','Buy Stop':'Tu achètes plus haut que maintenant : tu n\'entres que si le prix casse vers le haut.','Sell Limit':'Tu vends plus haut que maintenant : tu paries sur un rejet de ce niveau.','Sell Stop':'Tu vends plus bas que maintenant : tu n\'entres que si le prix casse vers le bas.'};
+ function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const pr=56,y=sc(3580,3566,18,H-18),split=(W-pr)*.48,x=sc(-1,14,8,split);
+  const T=type(),buy=T.startsWith('Buy'),col=buy?C.blue:C.red;
+  let t=axis(W,H,y,3566,3580,2,pr)+`<rect x="${split}" y="0" width="${W-pr-split}" height="${H}" fill="#fff" opacity=".025"/>`+candles(D,x,y,Math.max(4,split/16*.55));
+  t+=`<line x1="0" x2="${W-pr}" y1="${y(NOW)}" y2="${y(NOW)}" stroke="${C.mute}" stroke-dasharray="2 4"/>`+lbl(split-8,y(NOW)-8,'Prix actuel '+fr(NOW,0),C.ink,'end');
+  t+=`<line x1="${split}" x2="${W-pr}" y1="${y(lvl)}" y2="${y(lvl)}" stroke="${col}" stroke-width="2.5" stroke-dasharray="9 6"/><rect x="${W-pr}" y="${y(lvl)-12}" width="${pr}" height="24" rx="4" fill="${col}"/><text x="${W-pr+6}" y="${y(lvl)+5}" style="fill:#0e0c09;font-weight:700">${fr(lvl,1)}</text>`+lbl(W-pr-8,y(lvl)+(lvl<NOW?20:-10),T,col,'end');
+  if(anim){const lim=T.includes('Limit'),dir=buy?1:-1,P=[[split,NOW]],n=6;
+   for(let k=1;k<=n;k++)P.push([split+(W-pr-split)*.55*k/n,NOW+(lvl-NOW)*k/n+(k<n?(Math.sin(k*2.1)*.35):0)]);
+   const after=lim?[[.75,lvl+dir*1.6],[.92,lvl+dir*3.2]]:[[.75,lvl+dir*1.8],[.92,lvl+dir*3.4]];
+   for(const[f,v]of after)P.push([split+(W-pr-split)*f,v]);
+   const d=P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+y(p[1]).toFixed(1)).join(' ');
+   t+=`<path d="${d}" fill="none" stroke="${C.gold2}" stroke-width="3" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${RM?0:100}"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.4s" fill="freeze"/></path>`;
+   t+=`<circle cx="${P[n][0]}" cy="${y(lvl)}" r="9" fill="${col}" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${RM?0:.95}s" dur=".2s" fill="freeze"/></circle>`+lbl(P[n][0],y(lvl)+(buy?-16:28),'Déclenché !',col,'middle')}
+  svg.innerHTML=t;$('osName').textContent=T;$('osName').style.color=col;$('osTxt').textContent=TXT[T]+` Écart avec le prix actuel : ${fr(Math.abs(lvl-NOW),1)} $.`}
+ const setL=e=>{const p=ptr(e,svg);lvl=Math.round((3580-(p.y*p.H-18)/(p.H-36)*14)*10)/10;lvl=Math.min(3579.5,Math.max(3566.5,lvl));if(Math.abs(lvl-NOW)<.3)lvl=NOW+(lvl<NOW?-.3:.3)};
+ svg.addEventListener('pointermove',e=>{if(anim)return;setL(e);draw()});
+ svg.addEventListener('pointerdown',e=>{setL(e);anim=1;draw();clearTimeout(svg._t);svg._t=setTimeout(()=>{anim=null},2200)});
+ const pick=sd=>{side=sd;$('osBuy').classList.toggle('act',sd==='buy');$('osSell').classList.toggle('act',sd==='sell');anim=null;draw()};
+ $('osBuy').onclick=()=>pick('buy');$('osSell').onclick=()=>pick('sell');
+ const ro4=new ResizeObserver(draw);ro4.observe(svg)}
+
+/* ---------- 7 : calculette ---------- */
+{const svg=$('cc');let side='buy';const E=$('ccE'),S=$('ccS'),T=$('ccT'),L=$('ccL');
+ function upd(){const e=+E.value||3575,sd=+S.value,td=+T.value,lot=+L.value,b=side==='buy';const sl=b?e-sd:e+sd,tp=b?e+td:e-td;
+  $('ccEv').textContent=side.toUpperCase();$('ccSv').textContent=fr(sl,1);$('ccTv').textContent=fr(tp,1);$('ccLv').textContent=fr(lot*100,0)+' oz';
+  const risk=sd*lot*100,gain=td*lot*100,R=td/sd,w=100/(1+R);
+  $('kR').textContent='−'+usd(risk);$('kG').textContent='+'+usd(gain);$('kQ').textContent='1:'+fr(R,1);$('kW').textContent=fr(w,0)+' %';
+  $('kQ').style.color=R>=1.5?C.green:R>=1?C.gold2:C.red;
+  $('ccV').textContent=(R>=1.5?'Bon ratio : tu peux te tromper plus d\'une fois sur deux et rester gagnant.':R>=1?'Ratio moyen : il te faut au moins une réussite sur deux.':'Mauvais ratio : il faut avoir raison très souvent. Cherche une meilleure entrée ou passe ton tour.')+` Si le SL est touché, tu perds ${usd(risk)}.`;
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const span=Math.max(sd,td)+1.5,y=sc(e+span,e-span,20,H-20),pr=64,xL=W*.14,xR=W-pr-10;
+  let t=axis(W,H,y,Math.ceil(e-span),Math.floor(e+span),span>6?2:1,pr);
+  t+=`<rect x="${xL}" y="${Math.min(y(tp),y(e))}" width="${xR-xL}" height="${Math.abs(y(tp)-y(e))}" fill="${C.green}" opacity=".22" rx="6"/><rect x="${xL}" y="${Math.min(y(sl),y(e))}" width="${xR-xL}" height="${Math.abs(y(sl)-y(e))}" fill="${C.red}" opacity=".22" rx="6"/>`;
+  for(const[v,c,l]of[[e,C.blue,'Entrée '+fr(e,1)],[tp,C.green,'TP '+fr(tp,1)+' · +'+usd(gain)],[sl,C.red,'SL '+fr(sl,1)+' · −'+usd(risk)]])t+=`<line x1="${xL}" x2="${xR}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="3"/>`+lbl(xL+10,y(v)+(v===e?-8:(v>e?18:-8)),l,c);
+  t+=lbl(xR-10,(y(e)+y(tp))/2+5,'glisse pour régler',C.mute,'end');
+  svg.innerHTML=t;svg._y=y;svg._e=e;svg._span=span}
+ const drag=e=>{if(e.type==='pointermove'&&!e.buttons)return;const p=ptr(e,svg),e0=svg._e,sp=svg._span;const v=e0+sp-(p.y*p.H-20)/(p.H-40)*2*sp,d=Math.round(Math.abs(v-e0)*10)/10;
+  const above=v>e0,isTP=(side==='buy')===above;if(isTP)T.value=Math.min(12,Math.max(.5,d));else S.value=Math.min(8,Math.max(.5,d));upd()};
+ svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);drag(e)});svg.addEventListener('pointermove',drag);
+ [E,S,T,L].forEach(el=>el.addEventListener('input',upd));
+ const pick=sd=>{side=sd;$('ccBuy').classList.toggle('act',sd==='buy');$('ccSell').classList.toggle('act',sd==='sell');upd()};
+ $('ccBuy').onclick=()=>pick('buy');$('ccSell').onclick=()=>pick('sell');
+ const ro5=new ResizeObserver(upd);ro5.observe(svg)}
+
+/* ---------- 8 : entrée tardive vs repli ---------- */
+{const svg=$('et');let m='A';const D=[[3569,3569.6,3568.6,3569.2],[3569.2,3569.5,3568.8,3569],[3569,3573.6,3568.9,3573.4],[3573.4,3573.6,3571.4,3571.8],[3571.8,3573.9,3571.3,3573.7],[3573.7,3575.1,3573.5,3574.9]];
+ const M={A:{e:3573.4,sl:3568.5,tp:3575,i:2},B:{e:3572,sl:3570.9,tp:3575,i:3}};
+ function draw(){const k=M[m];const risk=k.e-k.sl,gain=k.tp-k.e;$('etR').textContent='−'+usd(risk);$('etG').textContent='+'+usd(gain);$('etQ').textContent='1:'+fr(gain/risk,1);$('etQ').style.color=gain/risk>=1.5?C.green:C.red;
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const pr=56,y=sc(3576,3567.5,20,H-20),x=sc(-.8,6.5,10,W-pr);
+  let t=axis(W,H,y,3568,3576,1,pr)+candles(D,x,y,Math.max(8,(W-pr)/8*.5));const x0=x(k.i)+14;
+  t+=`<rect x="${x0}" y="${y(k.tp)}" width="${W-pr-x0}" height="${y(k.e)-y(k.tp)}" fill="${C.green}" opacity=".18"/><rect x="${x0}" y="${y(k.e)}" width="${W-pr-x0}" height="${y(k.sl)-y(k.e)}" fill="${C.red}" opacity=".18"/>`;
+  for(const[v,c,l]of[[k.e,C.blue,'Entrée '+fr(k.e,1)],[k.tp,C.green,'TP '+fr(k.tp,0)],[k.sl,C.red,'SL '+fr(k.sl,1)]])t+=`<line x1="${x0}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="2.5"/>`+lbl(W-pr-6,y(v)-7,l,c,'end');
+  t+=`<circle cx="${x(k.i)}" cy="${y(k.e)}" r="8" fill="${C.blue}"/>`;svg.innerHTML=t}
+ const pick=v=>{m=v;$('etA').classList.toggle('act',v==='A');$('etB').classList.toggle('act',v==='B');draw()};
+ $('etA').onclick=$('etA').onpointerenter=()=>pick('A');$('etB').onclick=$('etB').onpointerenter=()=>pick('B');
+ const ro6=new ResizeObserver(draw);ro6.observe(svg)}
+
+/* ---------- 9 : mental ---------- */
+const PSY=[['Surtrading','Six trades en une matinée, chacun paie le spread.','3 trades maximum par jour.'],['Trade de revanche','Après une perte, on repart tout de suite pour se refaire.','2 pertes d\'affilée : journée terminée.'],['Peur de rater (FOMO)','On achète la grosse bougie, au pire prix.','Mouvement raté ? Tu le laisses partir.'],['Couper trop tôt','On sort au premier mouvement contre soi.','SL + TP posés, appli fermée.'],['L\'objectif du jour','« Je veux monter à 10 € » pousse à forcer.','Ton objectif : suivre le plan, pas un montant.'],['Regarder chaque mèche','Le stress donne envie de tout modifier.','Un ordre en attente, puis autre chose à faire.']];
+$('flips').innerHTML=PSY.map(p=>`<div class="flip" tabindex="0"><div class="fi"><div class="face front"><span class="tag">Piège</span><h3>${p[0]}</h3><p>${p[1]}</p></div><div class="face back"><span class="tag">Parade</span><h3>${p[0]}</h3><p>${p[2]}</p></div></div></div>`).join('');
+document.querySelectorAll('.flip').forEach(f=>{f.onclick=()=>f.classList.toggle('open');f.onkeydown=e=>{if(e.key==='Enter')f.classList.toggle('open')}});
+
+/* ---------- 10 : séance ---------- */
+{const svg=$('se');const PATH=[[9.58,3566],[9.67,3568.6],[9.75,3569.4],[9.78,3573.5],[10,3571],[10.08,3573.7],[10.17,3572.8],[10.2,3571.75],[10.27,3570],[10.28,3570.7],[10.42,3574],[10.75,3576.4],[10.77,3576.3],[10.8,3574.9],[10.83,3575.2],[10.87,3573.6],[10.9,3575.9],[10.93,3575.1],[10.97,3573.8],[11.02,3573]];
+ const TR=[{a:9.67,pa:3568.63,b:9.78,pb:3573.5,s:'BUY',res:4.9,h:'≈ 9h40',r:'+4,9 $',ok:0,an:'Entrée tardive après une grosse bougie, mais bonne sortie sous la résistance. Il manquait un TP.'},
+  {a:10.2,pa:3571.75,b:10.27,pb:3570,s:'SELL',res:1.75,h:'≈ 10h12',r:'+1,75 $ (TP)',ok:1,an:'Le meilleur trade : idée claire, SL et TP posés, plan respecté. Seul défaut : un ratio de 1:0,8.'},
+  {a:10.77,pa:3576.3,b:10.79,pb:3575.1,s:'BUY',res:-1.2,h:'≈ 10h46',r:'−1,2 $',ok:0,an:'Achat en haut du mouvement, contre le plan qui disait d\'attendre le repli.'},
+  {a:10.8,pa:3574.9,b:10.82,pb:3574.5,s:'BUY',res:-.4,h:'≈ 10h48',r:'−0,4 $',ok:0,an:'Trade de revanche, coupé avant même d\'atteindre le SL.'},
+  {a:10.93,pa:3575.12,b:11.02,pb:3573,s:'BUY',res:-2.1,h:'≈ 10h56',r:'−2,1 $ (SL)',ok:1,an:'Trade bien construit (marteau, SL, TP) et perte acceptée. Mais c\'était déjà le 6e trade, un jour férié américain.'}];
+ let sel=1;
+ function show(){const t=TR[sel];$('seT').textContent=`${t.h} · ${t.s} ${fr(t.pa,2)} → ${fr(t.pb,2)}`;$('seR').textContent=t.r+(t.ok?' · plan respecté':' · impulsif');$('seR').style.color=t.res>0?C.green:C.red;$('seA').textContent=t.an}
+ function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const pr=56,y=sc(3578,3564,24,H-40),x=sc(9.5,11.1,10,W-pr);
+  let t=axis(W,H,y,3564,3578,2,pr);for(const h of[9.5,10,10.5,11])t+=`<text x="${x(h)}" y="${H-14}" text-anchor="${h===9.5?'start':'middle'}">${Math.floor(h)}h${h%1?'30':'00'}</text>`;
+  t+=`<rect x="${x(9.97)}" y="${y(3574.5)}" width="${x(10.17)-x(9.97)}" height="${y(3570)-y(3574.5)}" fill="${C.gold}" opacity=".1" rx="6"/>`+lbl(x(10.07),y(3574.5)-8,'trades rapides',C.mute,'middle');
+  t+=`<path d="${PATH.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${C.gold}" stroke-width="2.5" stroke-linejoin="round" opacity=".85"/>`;
+  TR.forEach((d,i)=>{const col=d.res>0?C.green:C.red,on=i===sel;
+   t+=`<line x1="${x(d.a)}" y1="${y(d.pa)}" x2="${x(d.b)}" y2="${y(d.pb)}" stroke="${col}" stroke-width="${on?4:2}" stroke-dasharray="4 3"/>`;
+   t+=`<g data-i="${i}" style="cursor:pointer"><circle cx="${x(d.a)}" cy="${y(d.pa)}" r="22" fill="transparent"/><circle cx="${x(d.a)}" cy="${y(d.pa)}" r="${on?11:8}" fill="${col}" stroke="#0e0c09" stroke-width="3"/><circle cx="${x(d.b)}" cy="${y(d.pb)}" r="5" fill="${C.ink}"/></g>`;
+   if(on)t+=lbl(x(d.a),y(d.pa)-18,d.r,col,'middle')});
+  svg.innerHTML=t}
+ const pickT=e=>{const g=e.target.closest('g[data-i]');if(g&&+g.dataset.i!==sel){sel=+g.dataset.i;show();draw()}};
+ svg.addEventListener('pointerover',pickT);svg.addEventListener('pointerdown',pickT);
+ show();const ro7=new ResizeObserver(draw);ro7.observe(svg)}
+
+/* ---------- 11 : check-list ---------- */
+{const Q=['Moins de 3 trades aujourd\'hui, perte max non atteinte','La bougie est clôturée','Le prix est sur un support ou une résistance','J\'ai un signal : marteau, mèche de rejet ou retest','SL au-delà des mèches, TP avant la prochaine zone','Gain possible au moins 1,5 fois le risque'];
+ const ok=[1,1,0,1,0,0];
+ $('checks').innerHTML=Q.map((q,i)=>`<button class="chk" data-i="${i}"><i>✓</i><span>${q}</span></button>`).join('');
+ const bs=[...document.querySelectorAll('.chk')];
+ function upd(){bs.forEach((b,i)=>{b.classList.toggle('ok',!!ok[i]);b.setAttribute('aria-pressed',!!ok[i])});const n=ok.filter(Boolean).length,f=ok.indexOf(0);
+  $('lamp').className='lamp '+(n===6?'yes':'no');$('lampN').textContent=`${n} oui sur 6`;
+  $('lampV').textContent=n===6?'Trade autorisé':'Pas de trade';$('lampV').style.color=n===6?C.green:C.red;
+  $('lampT').textContent=n===6?'Pose ton entrée, ton SL et ton TP, puis ferme l\'appli.':'Il manque : « '+Q[f].toLowerCase()+' ». Tant qu\'une case reste vide, tu attends.'}
+ bs.forEach((b,i)=>b.onclick=()=>{ok[i]=ok[i]?0:1;upd()});upd()}
+
+/* ---------- 12 : programme ---------- */
+const WK=[['Lire le graphique','Chaque jour, tracer les niveaux en H1 et dire si c\'est un range ou une tendance. Aucun trade.'],['Repérer les setups','Capturer chaque setup vu, avec entrée, SL et TP théoriques. Aucun trade.'],['Passer des ordres','Trades en démo, uniquement par ordres en attente. 2 par jour maximum.'],['Respecter le plan','3 trades par jour maximum, check-list avant chaque trade, journal rempli.'],['Gérer ses émotions','Noter son état avant chaque trade. Pas calme : pas de trade.'],['Faire le bilan','Calculer les statistiques des semaines 3 à 6, puis décider avec les critères.']];
+$('weeks').innerHTML=WK.map((w,i)=>`<div class="wk" tabindex="0"><b>S${i+1}</b><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
+document.querySelectorAll('.wk').forEach(w=>w.onclick=()=>{document.querySelectorAll('.wk').forEach(o=>o!==w&&o.classList.remove('open'));w.classList.toggle('open')});
+}
+</script>
+</body>
+</html>
